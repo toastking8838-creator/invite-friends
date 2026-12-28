@@ -3,7 +3,7 @@
 ## Build
 1. Install JDK 25 and Gradle 9.6.0.
 2. In this folder, run: `gradle build`
-3. The mod is `build/libs/invite-friends-2.0.0.jar`.
+3. The mod is `build/libs/invite-friends-2.1.0.jar`.
 
 ## Install (host only)
 1. Install Fabric Loader for 26.3.

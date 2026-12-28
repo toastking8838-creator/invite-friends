@@ -17,6 +17,9 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.HttpUtil;
 
 public final class InviteFriends implements ClientModInitializer {
+    /** Same port every time, so the invite address stays the same. */
+    private static final int PORT = 25565;
+
     private volatile Upnp router;
     private volatile int mappedPort;
     private boolean busy;
@@ -43,7 +46,9 @@ public final class InviteFriends implements ClientModInitializer {
             say(client, Component.literal("Still working on it..."));
             return;
         }
+        // Fall back to a random port if the usual one is taken.
         if (!server.isPublished()
+                && !server.publishServer(MinecraftServer.MultiplayerScope.LAN, false, PORT)
                 && !server.publishServer(MinecraftServer.MultiplayerScope.LAN, false, HttpUtil.getAvailablePort())) {
             say(client, Component.literal("Could not open the world."));
             return;
@@ -51,6 +56,9 @@ public final class InviteFriends implements ClientModInitializer {
 
         int port = server.getPort();
         busy = true;
+        if (port != PORT) {
+            say(client, Component.literal("Port " + PORT + " was not used, so your address is different this time."));
+        }
         say(client, Component.literal("Asking your router to open port " + port + "..."));
 
         // Router requests are slow, so keep them off the game thread.
