@@ -21,6 +21,8 @@ jobs:
         run: |
           J=$(for f in $(find ~/.gradle .gradle -name '*.jar' -path '*26.3*'); do unzip -l $f 2>/dev/null | grep -q 'client/server/IntegratedServer.class' && echo $f; done | head -1)
           echo "JAR $J"
+          javap -c -p -cp $J net.minecraft.client.server.IntegratedServer | grep -A90 -E "boolean publishServer\("
+          exit 0
           unzip -l $J | grep -oE 'net/minecraft/[^ ]*(MultiplayerScope|Publish|ShareToLan|WorldOptions)[^ ]*\.class'
           javap -p -cp $J net.minecraft.client.server.IntegratedServer | grep -iE 'publi|port|scope'
           javap -p -cp $J $(unzip -l $J | grep -oE 'net/minecraft/[^ ]*MultiplayerScope\.class' | sed 's/.class//;s#/#.#g')
