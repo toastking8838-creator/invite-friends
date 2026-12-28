@@ -13,6 +13,7 @@ import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.HttpUtil;
 
 public final class InviteFriends implements ClientModInitializer {
@@ -43,7 +44,7 @@ public final class InviteFriends implements ClientModInitializer {
             return;
         }
         if (!server.isPublished()
-                && !server.publishServer(server.getDefaultGameType(), false, HttpUtil.getAvailablePort())) {
+                && !server.publishServer(MinecraftServer.MultiplayerScope.LAN, false, HttpUtil.getAvailablePort())) {
             say(client, Component.literal("Could not open the world."));
             return;
         }
