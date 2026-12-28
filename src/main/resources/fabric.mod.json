@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "id": "invitefriends",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "name": "Invite Friends",
   "description": "Type /invite to let friends join your singleplayer world.",
   "environment": "client",
   "entrypoints": { "client": ["dev.invitefriends.InviteFriends"] },
   "depends": {
-    "fabricloader": ">=0.16.0",
-    "minecraft": "1.21.1",
-    "java": ">=21",
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "java": ">=25",
     "fabric-api": "*"
   }
 }

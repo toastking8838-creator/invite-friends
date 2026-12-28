@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.concurrent.CompletableFuture;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.ChatFormatting;
@@ -23,7 +23,7 @@ public final class InviteFriends implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registry) ->
-                dispatcher.register(ClientCommandManager.literal("invite").executes(context -> {
+                dispatcher.register(ClientCommands.literal("invite").executes(context -> {
                     invite(Minecraft.getInstance());
                     return 1;
                 })));
@@ -79,7 +79,7 @@ public final class InviteFriends implements ClientModInitializer {
                     MutableComponent link = Component.literal("[click to copy your invite address]")
                             .withStyle(style -> style
                                     .withColor(ChatFormatting.GREEN)
-                                    .withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, address)));
+                                    .withClickEvent(new ClickEvent.CopyToClipboard(address)));
                     say(client, Component.literal("Copied! Send it only to friends. ").append(link));
                 });
             } catch (IOException e) {
@@ -101,6 +101,6 @@ public final class InviteFriends implements ClientModInitializer {
     }
 
     private static void say(Minecraft client, Component message) {
-        if (client.player != null) client.player.displayClientMessage(message, false);
+        if (client.player != null) client.player.sendSystemMessage(message);
     }
 }
