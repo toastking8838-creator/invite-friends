@@ -17,3 +17,11 @@ jobs:
         with:
           name: invite-friends-jar
           path: build/libs/*.jar
+      - if: always()
+        run: |
+          J=$(for f in $(find ~/.gradle .gradle -name '*.jar' -path '*26.3*'); do unzip -l $f 2>/dev/null | grep -q 'client/server/IntegratedServer.class' && echo $f; done | head -1)
+          echo "JAR $J"
+          unzip -l $J | grep -oE 'net/minecraft/[^ ]*(MultiplayerScope|Publish|ShareToLan|WorldOptions)[^ ]*\.class'
+          javap -p -cp $J net.minecraft.client.server.IntegratedServer | grep -iE 'publi|port|scope'
+          javap -p -cp $J $(unzip -l $J | grep -oE 'net/minecraft/[^ ]*MultiplayerScope\.class' | sed 's/.class//;s#/#.#g')
+          for c in $(unzip -l $J | grep -oE 'net/minecraft/client/gui/[^ ]*(WorldOptions|ShareToLan|Multiplayer)[^ $]*Screen\.class' | sed 's/.class//;s#/#.#g'); do echo "== $c"; javap -c -p -cp $J $c | grep -E 'publishServer|MultiplayerScope|unpublish' -B6; done
